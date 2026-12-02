@@ -332,6 +332,36 @@
             transform: translateY(0px) scale(0.98);
         }
 
+        /* Hero Surface & Stats Strip */
+        .hero-surface {
+            background-color: #ffffff;
+            background-image:
+                radial-gradient(ellipse 80% 60% at 50% -10%, rgba(55, 48, 163, 0.08), transparent 70%),
+                radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 100% 100%, 24px 24px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .hero-stats {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1.5px solid #cbd5e1;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            max-width: 820px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-stat-item {
+            padding: 1.15rem 1rem;
+        }
+
+        @media (min-width: 769px) {
+            .hero-stat-item:not(:last-child) {
+                border-right: 1px solid #e2e8f0;
+            }
+        }
+
         /* WCAG Reduced Motion Support */
         @media (prefers-reduced-motion: reduce) {
             html {
@@ -369,13 +399,12 @@
                 <div id="navbarMain" class="navbar-menu">
                     <div class="navbar-end is-align-items-center">
                         <a class="navbar-item has-text-weight-semibold" href="#home">Home</a>
-                        <a class="navbar-item has-text-weight-semibold" href="#extensions">Extensions</a>
                         <a class="navbar-item has-text-weight-semibold" href="#contributions">Contributions</a>
                         <a class="navbar-item has-text-weight-semibold" href="#services">Custom Services</a>
                         <a class="navbar-item has-text-weight-semibold" href="#donate">Support</a>
                         <div class="navbar-item">
                             <div class="buttons">
-                                <a class="button is-primary is-rounded has-text-weight-bold" href="#extensions">
+                                <a class="button is-primary is-rounded has-text-weight-bold" href="#contributions">
                                     <i data-lucide="puzzle" aria-hidden="true" class="mr-2" style="width: 16px; height: 16px;"></i>
                                     <span>Get Extensions</span>
                                 </a>
@@ -395,222 +424,65 @@
     <main id="main-content">
 
         <!-- 2. HERO SECTION -->
-        <section class="section py-7 mt-6" id="home" aria-labelledby="hero-title">
+        <section class="section py-7 mt-6 hero-surface" id="home" aria-labelledby="hero-title">
             <div class="container is-max-widescreen">
-                <div class="columns is-vcentered">
-                    <div class="column is-7-desktop">
-                        <div class="is-flex is-align-items-center gap-2 mb-4">
-                            <span class="tag is-primary is-light is-medium is-rounded font-weight-semibold">
-                                <i data-lucide="puzzle" aria-hidden="true" class="mr-2" style="width: 16px; height: 16px;"></i>
-                                Extension Developer
-                            </span>
-                            <span class="tag is-success is-light is-medium is-rounded font-weight-semibold">
-                                <i data-lucide="check-circle-2" aria-hidden="true" class="mr-2" style="width: 14px; height: 14px;"></i>
-                                phpBB Specialist
-                            </span>
-                        </div>
-
-                        <h1 id="hero-title" class="title is-1 is-size-2-mobile mb-4">
-                            <span class="has-text-primary">phpBB Extensions</span> & Custom Forum Solutions.
-                        </h1>
-
-                        <p class="subtitle is-4 is-size-5-mobile mb-5" style="max-width: 640px; color: #334155;">
-                            Hey there! I'm Vinny. I’ve been working with phpBB for over 15 years, building phpBB extensions, tools, and custom forum solutions that are secure, fast, and practical.
-                        </p>
-
-                        <!-- Metrics bar -->
-                        <div class="columns is-mobile is-multiline mt-5 pt-4" style="border-top: 1px solid var(--surface-border);">
-                            <div class="column is-6-tablet is-6-mobile">
-                                <p class="title is-3 mb-1 has-text-primary">100%</p>
-                                <p class="is-size-7 font-weight-semibold" style="color: #1e293b;">phpBB Coding Standards</p>
-                            </div>
-                            <div class="column is-6-tablet is-6-mobile">
-                                <p class="title is-3 mb-1 has-text-primary">3.3+</p>
-                                <p class="is-size-7 font-weight-semibold" style="color: #1e293b;">phpBB 3.3 & 4 Ready</p>
-                            </div>
-                        </div>
+                <div class="has-text-centered mx-auto" style="max-width: 780px;">
+                    <div class="is-flex is-justify-content-center is-align-items-center is-flex-wrap-wrap gap-2 mb-4">
+                        <span class="tag is-primary is-light is-medium is-rounded font-weight-semibold">
+                            <i data-lucide="puzzle" aria-hidden="true" class="mr-2" style="width: 16px; height: 16px;"></i>
+                            Extension Developer
+                        </span>
+                        <span class="tag is-success is-light is-medium is-rounded font-weight-semibold">
+                            <i data-lucide="check-circle-2" aria-hidden="true" class="mr-2" style="width: 14px; height: 14px;"></i>
+                            phpBB Specialist
+                        </span>
                     </div>
 
-                    <!-- Right Column: Prominent Quick Actions Card -->
-                    <div class="column is-5-desktop mt-4 mt-0-desktop">
-                        <div class="box p-6 style-card has-background-white" style="border-radius: var(--radius-lg); border: 2px solid var(--bulma-primary);">
-                            <div class="is-flex is-align-items-center mb-4">
-                                <div class="icon-box p-3 has-background-primary-light has-text-primary mr-3" style="border-radius: 12px;">
-                                    <i data-lucide="zap" aria-hidden="true" style="width: 28px; height: 28px;"></i>
-                                </div>
-                                <div>
-                                    <h2 class="title is-4 mb-0">Quick Actions</h2>
-                                    <p class="is-size-7 font-weight-semibold" style="color: #475569;">Explore tools & custom services</p>
-                                </div>
-                            </div>
+                    <h1 id="hero-title" class="title is-1 is-size-2-mobile mb-4">
+                        <span class="has-text-primary">phpBB Extensions</span> &amp; Custom Forum Solutions.
+                    </h1>
 
-                            <div class="buttons is-flex is-flex-direction-column gap-3">
-                                <a class="button is-primary is-fullwidth is-large is-rounded has-text-weight-bold" href="#extensions">
-                                    <i data-lucide="shopping-bag" aria-hidden="true" class="mr-2" style="width: 20px; height: 20px;"></i>
-                                    <span>Premium Extensions</span>
-                                </a>
-                                <a class="button is-light is-fullwidth is-large is-rounded has-text-weight-semibold" href="#services">
-                                    <i data-lucide="wrench" aria-hidden="true" class="mr-2" style="width: 20px; height: 20px;"></i>
-                                    <span>Custom Services</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. PREMIUM phpBB EXTENSIONS SHOWCASE -->
-        <section class="section py-7 has-background-white" id="extensions" aria-labelledby="extensions-title">
-            <div class="container is-max-widescreen">
-                <div class="has-text-centered mb-7">
-                    <span class="tag is-primary is-light is-medium is-rounded mb-3">
-                        <i data-lucide="puzzle" aria-hidden="true" class="mr-2" style="width: 16px; height: 16px;"></i>
-                        phpBB Store
-                    </span>
-                    <h2 id="extensions-title" class="title is-2 is-size-3-mobile">
-                        Premium <span class="has-text-primary">phpBB Extensions</span>
-                    </h2>
-                    <p class="subtitle is-5 mt-3 mx-auto" style="max-width: 640px; color: #334155;">
-                        Extensions for phpBB 3.3 built to run smoothly on your forum and prepared for phpBB 4.
+                    <p class="subtitle is-4 is-size-5-mobile mb-5 mx-auto" style="max-width: 660px; color: #334155;">
+                        Hey there! I'm Vinny. I’ve been working with phpBB for over 15 years, building phpBB extensions, tools, and custom forum solutions that are secure, fast, and practical.
                     </p>
+
+                    <div class="buttons is-centered mb-6">
+                        <a class="button is-primary is-medium is-rounded has-text-weight-bold px-5" href="#contributions">
+                            <i data-lucide="code-2" aria-hidden="true" class="mr-2" style="width: 18px; height: 18px;"></i>
+                            <span>Browse Projects</span>
+                        </a>
+                        <a class="button is-white is-medium is-rounded has-text-weight-semibold px-5" href="#services" style="border: 1.5px solid #cbd5e1; color: #0f172a;">
+                            <i data-lucide="wrench" aria-hidden="true" class="mr-2" style="width: 18px; height: 18px;"></i>
+                            <span>Custom Services</span>
+                        </a>
+                    </div>
                 </div>
 
-                <div class="columns is-multiline mb-6">
-                    <!-- Extension 1: Smart Loading -->
-                    <article class="column is-4-desktop is-6-tablet">
-                        <div class="box p-5 is-flex is-flex-direction-column style-card h-100">
-                            <div class="is-flex is-justify-content-space-between is-align-items-center mb-3">
-                                <span class="tag is-success is-light is-rounded font-weight-semibold">phpBB 3.3 & 4.0</span>
-                                <span class="is-size-7 font-weight-bold mono-font" style="color: #1e293b;">v1.0.0</span>
-                            </div>
-                            
-                            <h3 class="title is-4 mb-2">Smart Loading</h3>
-                            <p class="is-size-6 mb-4" style="color: #334155;">
-                                A content loading system for phpBB with infinite scrolling, pagination, caching, and smoother navigation.
-                            </p>
-
-                            <div class="box p-4 mb-4 has-background-primary-light has-text-centered" style="border-radius: 10px;">
-                                <i data-lucide="zap" aria-hidden="true" class="has-text-primary" style="width: 44px; height: 44px;"></i>
-                                <p class="is-size-7 font-weight-bold mt-2" style="color: #312e81;">Infinite Scroll & Easy Navigation</p>
-                            </div>
-
-                            <div class="content is-small mb-5 flex-grow-1">
-                                <ul class="ml-0 pl-0" style="list-style: none;">
-                                    <li class="mb-2" style="color: #1e293b;"><i data-lucide="check" aria-hidden="true" class="has-text-success mr-2" style="width: 16px; height: 16px;"></i> Infinite Scrolling</li>
-                                    <li class="mb-2" style="color: #1e293b;"><i data-lucide="check" aria-hidden="true" class="has-text-success mr-2" style="width: 16px; height: 16px;"></i> Caching & ACP Controls</li>
-                                    <li class="mb-2" style="color: #1e293b;"><i data-lucide="check" aria-hidden="true" class="has-text-success mr-2" style="width: 16px; height: 16px;"></i> Built for phpBB 3.3 and ready for 4.0</li>
-                                </ul>
-                            </div>
-
-                            <div class="pt-3 border-top style-card-footer">
-                                <div class="is-flex is-justify-content-space-between is-align-items-center mb-3">
-                                    <div>
-                                        <span class="is-size-7 font-weight-bold display-block" style="color: #475569;">Single License</span>
-                                        <span class="title is-4 has-text-dark mb-0">$19.90</span>
-                                    </div>
-                                    <span class="tag is-light is-rounded font-weight-bold" style="color: #1e293b;">Instant Access</span>
-                                </div>
-                                <a href="https://www.phpbb.com/community/ucp.php?i=pm&mode=compose&u=1065865" target="_blank" rel="noopener noreferrer" class="button is-primary is-fullwidth is-rounded has-text-weight-bold" aria-label="Get Smart Loading Extension">
-                                    <i data-lucide="shopping-cart" aria-hidden="true" class="mr-2" style="width: 16px; height: 16px;"></i>
-                                    <span>Get Extension</span>
-                                </a>
-                            </div>
+                <!-- Real Stats Strip -->
+                <div class="hero-stats">
+                    <div class="columns is-mobile is-multiline is-gapless has-text-centered mb-0">
+                        <div class="column is-3-tablet is-6-mobile hero-stat-item">
+                            <p class="title is-3 mb-1 has-text-primary">15+</p>
+                            <p class="is-size-7 font-weight-semibold" style="color: #1e293b;">Years with phpBB</p>
                         </div>
-                    </article>
-
-                    <!-- Extension 2: WYSIWYG Editor (Featured) -->
-                    <article class="column is-4-desktop is-6-tablet">
-                        <div class="box p-5 is-flex is-flex-direction-column style-card h-100" style="border: 2.5px solid var(--bulma-primary); position: relative;">
-                            <div style="position: absolute; top: -14px; right: 20px;">
-                                <span class="tag is-warning has-text-weight-bold is-rounded" style="background-color: #f59e0b; color: #000000;">Most Popular</span>
-                            </div>
-
-                            <div class="is-flex is-justify-content-space-between is-align-items-center mb-3">
-                                <span class="tag is-info is-light is-rounded font-weight-semibold">phpBB 3.3 & 4.0</span>
-                                <span class="is-size-7 font-weight-bold mono-font" style="color: #1e293b;">v1.0.0</span>
-                            </div>
-                            
-                            <h3 class="title is-4 mb-2">WYSIWYG Editor</h3>
-                            <p class="is-size-6 mb-4" style="color: #334155;">
-                                A TipTap-powered WYSIWYG editor for phpBB that works naturally with BBCode.
-                            </p>
-
-                            <div class="box p-4 mb-4 has-background-info-light has-text-centered" style="border-radius: 10px;">
-                                <i data-lucide="edit-3" aria-hidden="true" class="has-text-info" style="width: 44px; height: 44px;"></i>
-                                <p class="is-size-7 font-weight-bold mt-2" style="color: #075985;">TipTap Rich Text & BBCode Engine</p>
-                            </div>
-
-                            <div class="content is-small mb-5 flex-grow-1">
-                                <ul class="ml-0 pl-0" style="list-style: none;">
-                                    <li class="mb-2" style="color: #1e293b;"><i data-lucide="check" aria-hidden="true" class="has-text-success mr-2" style="width: 16px; height: 16px;"></i> TipTap Rich Text Editor</li>
-                                    <li class="mb-2" style="color: #1e293b;"><i data-lucide="check" aria-hidden="true" class="has-text-success mr-2" style="width: 16px; height: 16px;"></i> Native BBCode Integration</li>
-                                    <li class="mb-2" style="color: #1e293b;"><i data-lucide="check" aria-hidden="true" class="has-text-success mr-2" style="width: 16px; height: 16px;"></i> Built for phpBB 3.3 and ready for 4.0</li>
-                                </ul>
-                            </div>
-
-                            <div class="pt-3 border-top style-card-footer">
-                                <div class="is-flex is-justify-content-space-between is-align-items-center mb-3">
-                                    <div>
-                                        <span class="is-size-7 font-weight-bold display-block" style="color: #475569;">Single License</span>
-                                        <span class="title is-4 has-text-primary mb-0">$19.90</span>
-                                    </div>
-                                    <span class="tag is-light is-rounded font-weight-bold" style="color: #1e293b;">Instant Access</span>
-                                </div>
-                                <a href="https://www.phpbb.com/community/ucp.php?i=pm&mode=compose&u=1065865" target="_blank" rel="noopener noreferrer" class="button is-primary is-fullwidth is-rounded has-text-weight-bold" aria-label="Get WYSIWYG Editor Extension">
-                                    <i data-lucide="shopping-cart" aria-hidden="true" class="mr-2" style="width: 16px; height: 16px;"></i>
-                                    <span>Get Extension</span>
-                                </a>
-                            </div>
+                        <div class="column is-3-tablet is-6-mobile hero-stat-item">
+                            <p class="title is-3 mb-1 has-text-primary">15</p>
+                            <p class="is-size-7 font-weight-semibold" style="color: #1e293b;">Open Source Projects</p>
                         </div>
-                    </article>
-
-                    <!-- Extension 3: Coming Soon -->
-                    <article class="column is-4-desktop is-6-tablet">
-                        <div class="box p-5 is-flex is-flex-direction-column style-card h-100">
-                            <div class="is-flex is-justify-content-space-between is-align-items-center mb-3">
-                                <span class="tag is-warning is-light is-rounded font-weight-semibold">Coming Soon</span>
-                                <span class="is-size-7 font-weight-bold mono-font" style="color: #1e293b;">In Dev</span>
-                            </div>
-                            
-                            <h3 class="title is-4 mb-2">Next-Gen Extension</h3>
-                            <p class="is-size-6 mb-4" style="color: #334155;">
-                                A new extension currently in development to bring fresh features and capabilities to your phpBB forum.
-                            </p>
-
-                            <div class="box p-4 mb-4 has-background-warning-light has-text-centered" style="border-radius: 10px;">
-                                <i data-lucide="sparkles" aria-hidden="true" class="has-text-warning-dark" style="width: 44px; height: 44px;"></i>
-                                <p class="is-size-7 font-weight-bold mt-2" style="color: #78350f;">In Development</p>
-                            </div>
-
-                            <div class="content is-small mb-5 flex-grow-1">
-                                <ul class="ml-0 pl-0" style="list-style: none;">
-                                    <li class="mb-2" style="color: #1e293b;"><i data-lucide="check" aria-hidden="true" class="has-text-success mr-2" style="width: 16px; height: 16px;"></i> Solid Security & Clean UI</li>
-                                    <li class="mb-2" style="color: #1e293b;"><i data-lucide="check" aria-hidden="true" class="has-text-success mr-2" style="width: 16px; height: 16px;"></i> Full ACP Customization</li>
-                                    <li class="mb-2" style="color: #1e293b;"><i data-lucide="check" aria-hidden="true" class="has-text-success mr-2" style="width: 16px; height: 16px;"></i> Built for phpBB 3.3 and ready for 4.0</li>
-                                </ul>
-                            </div>
-
-                            <div class="pt-3 border-top style-card-footer">
-                                <div class="is-flex is-justify-content-space-between is-align-items-center mb-3">
-                                    <div>
-                                        <span class="is-size-7 font-weight-bold display-block" style="color: #475569;">Single License</span>
-                                        <span class="title is-4 has-text-dark mb-0">$19.90</span>
-                                    </div>
-                                    <span class="tag is-warning is-light is-rounded font-weight-bold">Coming Soon</span>
-                                </div>
-                                <a href="https://www.phpbb.com/community/ucp.php?i=pm&mode=compose&u=1065865" target="_blank" rel="noopener noreferrer" class="button is-dark is-outlined is-fullwidth is-rounded has-text-weight-bold" aria-label="Inquire via PM">
-                                    <i data-lucide="message-square" aria-hidden="true" class="mr-2" style="width: 16px; height: 16px;"></i>
-                                    <span>Inquire via PM</span>
-                                </a>
-                            </div>
+                        <div class="column is-3-tablet is-6-mobile hero-stat-item">
+                            <p class="title is-3 mb-1 has-text-primary">PT-BR</p>
+                            <p class="is-size-7 font-weight-semibold" style="color: #1e293b;">Official Translator</p>
                         </div>
-                    </article>
+                        <div class="column is-3-tablet is-6-mobile hero-stat-item">
+                            <p class="title is-3 mb-1 has-text-primary">3.3 &amp; 4.0</p>
+                            <p class="is-size-7 font-weight-semibold" style="color: #1e293b;">phpBB Ready</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. OPEN SOURCE & phpBB CONTRIBUTIONS SHOWCASE -->
+        <!-- 3. OPEN SOURCE & phpBB CONTRIBUTIONS SHOWCASE -->
         <section class="section py-7 has-background-light" id="contributions" aria-labelledby="contributions-title">
             <div class="container is-max-widescreen">
                 <div class="has-text-centered mb-7">
@@ -783,7 +655,7 @@
                                 Allowing administrators to create and manage a custom navigation menu.
                             </p>
                             <div class="buttons is-flex gap-2">
-                                <a href="https://www.phpbb.com/community/viewtopic.php?t=2673535" target="_blank" rel="noopener noreferrer" class="button is-small is-info is-light is-rounded font-weight-bold flex-grow-1">
+                                <a href="https://www.phpbb.com/customise/db/extension/header_menu/" target="_blank" rel="noopener noreferrer" class="button is-small is-info is-light is-rounded font-weight-bold flex-grow-1">
                                     <i data-lucide="external-link" aria-hidden="true" class="mr-1" style="width: 14px; height: 14px;"></i>
                                     <span>phpBB.com</span>
                                 </a>
@@ -839,7 +711,7 @@
                                 Event calendar for phpBB with event creation, RSVPs, event reminders, and mini-calendar widgets.
                             </p>
                             <div class="buttons is-flex gap-2">
-                                <a href="https://www.phpbb.com/community/viewtopic.php?t=2668954" target="_blank" rel="noopener noreferrer" class="button is-small is-success is-light is-rounded font-weight-bold flex-grow-1">
+                                <a href="https://www.phpbb.com/customise/db/extension/calendar/" target="_blank" rel="noopener noreferrer" class="button is-small is-success is-light is-rounded font-weight-bold flex-grow-1">
                                     <i data-lucide="external-link" aria-hidden="true" class="mr-1" style="width: 14px; height: 14px;"></i>
                                     <span>phpBB.com</span>
                                 </a>
@@ -879,27 +751,27 @@
                         </div>
                     </article>
 
-                    <!-- 10. Advanced URL Rewriting -->
+                    <!-- 10. Footer Manager -->
                     <article class="column is-4-desktop is-6-tablet">
                         <div class="box p-5 style-card h-100 is-flex is-flex-direction-column">
                             <div class="is-flex is-align-items-center mb-3">
-                                <div class="icon-box p-3 has-background-info-light has-text-info mr-3" style="border-radius: 12px;">
-                                    <i data-lucide="link" aria-hidden="true" style="width: 26px; height: 26px;"></i>
+                                <div class="icon-box p-3 has-background-warning-light has-text-warning-dark mr-3" style="border-radius: 12px;">
+                                    <i data-lucide="panel-bottom" aria-hidden="true" style="width: 26px; height: 26px;"></i>
                                 </div>
                                 <div>
-                                    <h3 class="title is-5 mb-0">Advanced URL Rewriting</h3>
-                                    <span class="tag is-info is-light is-rounded mt-1 font-weight-semibold">Extension</span>
+                                    <h3 class="title is-5 mb-0">Footer Manager</h3>
+                                    <span class="tag is-warning is-light is-rounded mt-1 font-weight-semibold">Extension</span>
                                 </div>
                             </div>
                             <p class="is-size-6 mb-4 flex-grow-1" style="color: #334155;">
-                                Turns standard URLs into clean, readable links.
+                                Lets administrators build and manage custom footer columns, links, and content blocks from the ACP.
                             </p>
                             <div class="buttons is-flex gap-2">
-                                <a href="https://www.phpbb.com/community/viewtopic.php?t=2669047" target="_blank" rel="noopener noreferrer" class="button is-small is-info is-light is-rounded font-weight-bold flex-grow-1">
+                                <a href="https://www.phpbb.com/customise/db/extension/footer_manager/" target="_blank" rel="noopener noreferrer" class="button is-small is-warning is-light is-rounded font-weight-bold flex-grow-1">
                                     <i data-lucide="external-link" aria-hidden="true" class="mr-1" style="width: 14px; height: 14px;"></i>
                                     <span>phpBB.com</span>
                                 </a>
-                                <a href="https://github.com/vinny/phpbb-url-rewriting" target="_blank" rel="noopener noreferrer" class="button is-small is-dark is-outlined is-rounded font-weight-bold flex-grow-1">
+                                <a href="https://github.com/vinny/phpbb-footermanager" target="_blank" rel="noopener noreferrer" class="button is-small is-dark is-outlined is-rounded font-weight-bold flex-grow-1">
                                     <i data-lucide="git-branch" aria-hidden="true" class="mr-1" style="width: 14px; height: 14px;"></i>
                                     <span>GitHub</span>
                                 </a>
@@ -907,7 +779,87 @@
                         </div>
                     </article>
 
-                    <!-- 11. MobilePro Style -->
+                    <!-- 11. Header & Logo Manager -->
+                    <article class="column is-4-desktop is-6-tablet">
+                        <div class="box p-5 style-card h-100 is-flex is-flex-direction-column">
+                            <div class="is-flex is-align-items-center mb-3">
+                                <div class="icon-box p-3 has-background-success-light has-text-success mr-3" style="border-radius: 12px;">
+                                    <i data-lucide="panel-top" aria-hidden="true" style="width: 26px; height: 26px;"></i>
+                                </div>
+                                <div>
+                                    <h3 class="title is-5 mb-0">Header & Logo Manager</h3>
+                                    <span class="tag is-success is-light is-rounded mt-1 font-weight-semibold">Extension</span>
+                                </div>
+                            </div>
+                            <p class="is-size-6 mb-4 flex-grow-1" style="color: #334155;">
+                                Manage your forum header layout, custom logo, and branding settings directly from the ACP.
+                            </p>
+                            <div class="buttons is-flex gap-2">
+                                <a href="https://www.phpbb.com/customise/db/extension/header_logo_manager/" target="_blank" rel="noopener noreferrer" class="button is-small is-success is-light is-rounded font-weight-bold flex-grow-1">
+                                    <i data-lucide="external-link" aria-hidden="true" class="mr-1" style="width: 14px; height: 14px;"></i>
+                                    <span>phpBB.com</span>
+                                </a>
+                                <a href="https://github.com/vinny/headermanager" target="_blank" rel="noopener noreferrer" class="button is-small is-dark is-outlined is-rounded font-weight-bold flex-grow-1">
+                                    <i data-lucide="git-branch" aria-hidden="true" class="mr-1" style="width: 14px; height: 14px;"></i>
+                                    <span>GitHub</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 12. Smart Loading -->
+                    <article class="column is-4-desktop is-6-tablet">
+                        <div class="box p-5 style-card h-100 is-flex is-flex-direction-column">
+                            <div class="is-flex is-align-items-center mb-3">
+                                <div class="icon-box p-3 has-background-primary-light has-text-primary mr-3" style="border-radius: 12px;">
+                                    <i data-lucide="zap" aria-hidden="true" style="width: 26px; height: 26px;"></i>
+                                </div>
+                                <div>
+                                    <h3 class="title is-5 mb-0">Smart Loading</h3>
+                                    <span class="tag is-primary is-light is-rounded mt-1 font-weight-semibold">Extension</span>
+                                </div>
+                            </div>
+                            <p class="is-size-6 mb-4 flex-grow-1" style="color: #334155;">
+                                A content loading system for phpBB with infinite scrolling, pagination, caching, and smoother navigation.
+                            </p>
+                            <div class="buttons is-flex">
+                                <a href="https://github.com/vinny/smartloading" target="_blank" rel="noopener noreferrer" class="button is-small is-dark is-outlined is-fullwidth is-rounded font-weight-bold">
+                                    <i data-lucide="git-branch" aria-hidden="true" class="mr-1" style="width: 14px; height: 14px;"></i>
+                                    <span>GitHub</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 13. WYSIWYG Editor -->
+                    <article class="column is-4-desktop is-6-tablet">
+                        <div class="box p-5 style-card h-100 is-flex is-flex-direction-column">
+                            <div class="is-flex is-align-items-center mb-3">
+                                <div class="icon-box p-3 has-background-info-light has-text-info mr-3" style="border-radius: 12px;">
+                                    <i data-lucide="edit-3" aria-hidden="true" style="width: 26px; height: 26px;"></i>
+                                </div>
+                                <div>
+                                    <h3 class="title is-5 mb-0">WYSIWYG Editor</h3>
+                                    <span class="tag is-info is-light is-rounded mt-1 font-weight-semibold">Extension</span>
+                                </div>
+                            </div>
+                            <p class="is-size-6 mb-4 flex-grow-1" style="color: #334155;">
+                                A TipTap-powered WYSIWYG editor for phpBB that works naturally with BBCode.
+                            </p>
+                            <div class="buttons is-flex gap-2">
+                                <a href="https://www.phpbb.com/community/viewtopic.php?t=2674237" target="_blank" rel="noopener noreferrer" class="button is-small is-info is-light is-rounded font-weight-bold flex-grow-1">
+                                    <i data-lucide="external-link" aria-hidden="true" class="mr-1" style="width: 14px; height: 14px;"></i>
+                                    <span>phpBB.com</span>
+                                </a>
+                                <a href="https://github.com/vinny/phpbb-wysiwyg" target="_blank" rel="noopener noreferrer" class="button is-small is-dark is-outlined is-rounded font-weight-bold flex-grow-1">
+                                    <i data-lucide="git-branch" aria-hidden="true" class="mr-1" style="width: 14px; height: 14px;"></i>
+                                    <span>GitHub</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 14. MobilePro Style -->
                     <article class="column is-4-desktop is-6-tablet">
                         <div class="box p-5 style-card h-100 is-flex is-flex-direction-column">
                             <div class="is-flex is-align-items-center mb-3">
@@ -935,7 +887,7 @@
                         </div>
                     </article>
 
-                    <!-- 12. phpBB Style Tester -->
+                    <!-- 15. phpBB Style Tester -->
                     <article class="column is-4-desktop is-6-tablet">
                         <div class="box p-5 style-card h-100 is-flex is-flex-direction-column">
                             <div class="is-flex is-align-items-center mb-3">
@@ -1122,23 +1074,23 @@
                         </div>
                     </div>
 
-                    <!-- Option 4: Crypto USDT (TRC20) -->
+                    <!-- Option 4: Crypto USDT (Ethereum ERC20 / Polygon) -->
                     <div class="column is-3-desktop is-6-tablet">
                         <div class="box p-5 style-card h-100 is-flex is-flex-direction-column">
                             <div class="is-flex is-align-items-center mb-3">
                                 <div class="icon-box p-3 has-background-success-light has-text-success mr-3" style="border-radius: 12px;">
                                     <i data-lucide="coins" aria-hidden="true" style="width: 26px; height: 26px;"></i>
                                 </div>
-                                <div>
+                                <div style="min-width: 0;">
                                     <h3 class="title is-5 mb-0">Crypto USDT</h3>
-                                    <span class="tag is-success is-light is-rounded mt-1 font-weight-semibold">TRC20 Network</span>
+                                    <span class="tag is-success is-light is-rounded mt-1 font-weight-semibold" style="white-space: normal; height: auto;">ERC20 / Polygon</span>
                                 </div>
                             </div>
                             <p class="is-size-6 mb-3" style="color: #334155;">
-                                Support via cryptocurrency using USDT on the TRC20 network. Scan the wallet QR code below.
+                                Support via USDT - deposits accepted only on the Ethereum (ERC20) or Polygon networks. Scan the QR code below.
                             </p>
                             <div class="has-text-centered my-2">
-                                <img src="img/usdt.jpeg" alt="Crypto USDT TRC20 QR Code" style="max-width: 130px; height: auto; border-radius: 10px; border: 1.5px solid var(--surface-border); display: inline-block;">
+                                <img src="img/usdt.jpg" alt="Crypto USDT (Ethereum ERC20 / Polygon) QR Code" style="max-width: 130px; height: auto; border-radius: 10px; border: 1.5px solid var(--surface-border); display: inline-block;">
                             </div>
                             <span class="tag is-light is-fullwidth is-rounded font-weight-bold mt-auto" style="color: #1e293b; background-color: #f1f5f9; text-align: center;">
                                 <i data-lucide="qr-code" aria-hidden="true" class="mr-1" style="width: 14px; height: 14px;"></i>
@@ -1191,9 +1143,16 @@
                 <p class="is-size-7 font-weight-semibold mb-0" style="color: #334155;">
                     &copy; Hosted on GitHub Pages at <a href="https://github.com/vinny/vinny.github.io" target="_blank" rel="noopener noreferrer" style="color: #334155; text-decoration: underline;">vinny.github.io</a>
                 </p>
-                <p class="is-size-7 font-weight-semibold mb-0" style="color: #334155;">
-                    Built with <a href="https://bulma.io/" target="_blank" rel="noopener noreferrer" style="color: #334155; text-decoration: underline;">Bulma</a> & <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" style="color: #334155; text-decoration: underline;">Lucide Icons</a>
-                </p>
+                <div class="is-flex is-flex-direction-column is-align-items-flex-end is-size-7 font-weight-semibold" style="color: #334155; gap: 4px;">
+                    <a href="https://bulma.io" target="_blank" rel="noopener noreferrer" class="is-flex is-align-items-center">
+                        <img
+                            src="https://bulma.io/assets/images/made-with-bulma.png"
+                            alt="Made with Bulma"
+                            width="128"
+                            height="24">
+                    </a>
+                    <span>Icons by <a href="https://lucide.dev/" target="_blank" rel="noopener noreferrer" style="color: #334155; text-decoration: underline;">Lucide Icons</a></span>
+                </div>
             </div>
         </div>
     </footer>
