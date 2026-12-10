@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - PureScreen</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+</head>
+<body>
+    <section class="section">
+        <div class="container is-max-desktop">
+            <div class="box">
+                <h1 class="title is-2">Privacy Policy</h1>
+                <p class="subtitle is-5">PureScreen (com.vinny.purescreen)</p>
+                <p class="subtitle is-6 has-text-grey">Last Updated: December 10, 2026</p>
+                <hr>
+                <div class="content">
+                    <p>PureScreen is an Android utility for hiding the system status bar and navigation bar. This page explains what the app accesses on your phone and how it handles your information.</p>
+
+                    <h2>1. Offline by Design</h2>
+                    <p>PureScreen works completely offline. The app does not request the <code>INTERNET</code> permission, does not connect to any server, and does not require an account.</p>
+
+                    <h2>2. No Data Collection</h2>
+                    <p>PureScreen does not collect, store, sell, or share any personal information. There are no ads, analytics SDKs, crash trackers, or third-party data collectors inside the app.</p>
+
+                    <h2>3. Accessibility Service Usage</h2>
+                    <p>PureScreen uses the Android Accessibility API (<code>AccessibilityService</code>) for three specific tasks only:</p>
+                    <ul>
+                        <li>Hiding or showing the system status bar and navigation bar without requiring root or ADB.</li>
+                        <li>Checking which app is currently in the foreground so your per-app rules and exclusion list can work locally.</li>
+                        <li>Detecting when an editable text field is focused or when the on-screen keyboard opens, so navigation is restored and typing or going back keeps working.</li>
+                    </ul>
+                    <p>The service is configured with <code>android:canRetrieveWindowContent="false"</code>. PureScreen never reads text on your screen, passwords, notifications, or any personal content.</p>
+
+                    <h2>4. Other Permissions</h2>
+                    <ul>
+                        <li><strong>Foreground Service &amp; Notifications:</strong> Keeps your chosen display mode active in the background and shows a silent notification with quick toggle controls.</li>
+                        <li><strong>Run at Startup (Boot Completed):</strong> Restores your preferred display mode after a reboot if you turn that option on.</li>
+                    </ul>
+
+                    <h2>5. Local Preferences</h2>
+                    <p>Your settings, per-app rules, and excluded apps are saved only on your device. Uninstalling PureScreen removes all saved preferences.</p>
+
+                    <h2>6. Optional External Links</h2>
+                    <p>The About screen includes an optional link to the developer's Ko-fi page. If you choose to tap it, your web browser opens that external page, which is governed by Ko-fi's own privacy policy.</p>
+
+                    <h2>7. Children's Privacy</h2>
+                    <p>PureScreen does not collect any data from anyone, including children under 13.</p>
+
+                    <h2>8. Updates to This Policy</h2>
+                    <p>If anything changes in a future update, this page will be updated with a new date at the top.</p>
+
+                    <h2>9. Contact</h2>
+                    <p>If you have questions about this policy, you can reach out using the support email listed on the PureScreen Google Play page.</p>
+                </div>
+                <hr>
+                <p class="has-text-centered has-text-grey is-size-7">&copy; 2026 PureScreen. All rights reserved.</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
