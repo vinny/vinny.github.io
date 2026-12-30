@@ -12,7 +12,7 @@
             <div class="box">
                 <h1 class="title is-2">Privacy Policy</h1>
                 <p class="subtitle is-5">PureScreen (com.vinny.purescreen)</p>
-                <p class="subtitle is-6 has-text-grey">Last Updated: December 10, 2026</p>
+                <p class="subtitle is-6 has-text-grey">Last Updated: December 30, 2026</p>
                 <hr>
                 <div class="content">
                     <p>PureScreen is an Android utility for hiding the system status bar and navigation bar. This page explains what the app accesses on your phone and how it handles your information.</p>
@@ -30,11 +30,11 @@
                         <li>Checking which app is currently in the foreground so your per-app rules and exclusion list can work locally.</li>
                         <li>Detecting when an editable text field is focused or when the on-screen keyboard opens, so navigation is restored and typing or going back keeps working.</li>
                     </ul>
-                    <p>The service is configured with <code>android:canRetrieveWindowContent="false"</code>. PureScreen never reads text on your screen, passwords, notifications, or any personal content.</p>
+                    <p>To check whether the on-screen keyboard window (<code>TYPE_INPUT_METHOD</code>) is open on Android, the service enables <code>android:canRetrieveWindowContent="true"</code> so the system returns the list of active window types. PureScreen does not inspect window nodes, and never reads text on your screen, passwords, notifications, or any personal content.</p>
 
                     <h2>4. Other Permissions</h2>
                     <ul>
-                        <li><strong>Foreground Service &amp; Notifications:</strong> Keeps your chosen display mode active in the background and shows a silent notification with quick toggle controls.</li>
+                        <li><strong>Notifications:</strong> Shows an optional silent notification with quick toggle controls (Next Mode / Disable) while an immersive mode is active.</li>
                         <li><strong>Run at Startup (Boot Completed):</strong> Restores your preferred display mode after a reboot if you turn that option on.</li>
                     </ul>
 
